@@ -1,0 +1,24 @@
+pipeline {
+agent {
+label 'linux-lab'
+}
+
+parameters {
+string(name: 'OWNER', defaultValue: 'hema',
+description: 'Owner name')
+
+string(name: 'APP_PORT', defaultValue: '5000',
+description: 'Application port')
+}
+
+stages {
+stage('Checkout') {
+steps {
+checkout scm
+echo "Code checked out from Git"
+echo "Owner: ${params.OWNER}"
+echo "Application Port: ${params.APP_PORT}"
+}
+}
+}
+}
